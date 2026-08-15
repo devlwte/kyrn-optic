@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="optic-body">
+  <!-- Studio Top Navigation -->
+  <header class="studio-header">
+    <div class="header-brand">
+      <div class="brand-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">KyrnOptic <span class="brand-highlight">Studio</span></h1>
+        <span class="engine-tag">Powered by Sharp v<%= sharpVersion %></span>
+      </div>
+    </div>
+
+    <div class="header-stats" id="quick-savings-bar" style="display: none;">
+      <div class="stat-pill">
+        <span class="stat-label">Original:</span>
+        <span class="stat-value" id="top-orig-size">0 KB</span>
+      </div>
+      <div class="stat-arrow">→</div>
+      <div class="stat-pill highlight">
+        <span class="stat-label">Optimizado:</span>
+        <span class="stat-value" id="top-proc-size">0 KB</span>
+      </div>
+      <div class="savings-badge" id="top-savings-badge">-0%</div>
+    </div>
+
+    <div class="header-actions">
+      <input type="file" id="file-input" accept="image/*" style="display: none;">
+      <button class="btn btn-outline" id="btn-upload-trigger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Abrir Imagen</span>
+      </button>
+      <button class="btn btn-primary" id="btn-download" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Descargar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Studio Main Workspace Layout -->
+  <div class="studio-layout">
+    <!-- Left Sidebar: Controls & Tool Tabs -->
+    <aside class="studio-sidebar">
+      <nav class="tool-tabs">
+        <button class="tool-tab-btn active" data-tab="format">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M20.4 14.5L16 10 4 20"/></svg>
+          <span>Formato</span>
+        </button>
+        <button class="tool-tab-btn" data-tab="resize">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span>Escala</span>
+        </button>
+        <button class="tool-tab-btn" data-tab="filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 0 0 20z"/></svg>
+          <span>Color & Filtros</span>
+        </button>
+        <button class="tool-tab-btn" data-tab="watermark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Marca</span>
+        </button>
+        <button class="tool-tab-btn" data-tab="metadata">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Info</span>
+        </button>
+      </nav>
+
+      <div class="tool-content">
+        <!-- Panel 1: Format & Quality -->
+        <div class="tool-pane active" id="pane-format">
+          <div class="control-group">
+            <label class="control-label">Formato de Salida</label>
+            <div class="format-grid">
+              <button class="format-chip active" data-format="webp">WebP</button>
+              <button class="format-chip" data-format="avif">AVIF</button>
+              <button class="format-chip" data-format="jpeg">JPEG</button>
+              <button class="format-chip" data-format="png">PNG</button>
+              <button class="format-chip" data-format="tiff">TIFF</button>
+              <button class="format-chip" data-format="gif">GIF</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Calidad de Compresión</label>
+              <span class="control-val" id="val-quality">85%</span>
+            </div>
+            <input type="range" id="slider-quality" min="1" max="100" value="85" class="range-slider">
+            <div class="slider-ticks">
+              <span>Máx Compresión</span>
+              <span>Balance</span>
+              <span>Ultra HD</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Esfuerzo de Optimización CPU</label>
+              <span class="control-val" id="val-effort">Nivel 4</span>
+            </div>
+            <input type="range" id="slider-effort" min="0" max="6" value="4" class="range-slider">
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-lossless">
+              <span class="toggle-slider"></span>
+            </label>
+            <div class="toggle-text">
+              <strong>Compresión sin pérdida (Lossless)</strong>
+              <span>Preserva 100% de píxeles exactos</span>
+            </div>
+          </div>
+
+          <div class="toggle-group">
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-progressive" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <div class="toggle-text">
+              <strong>Carga progresiva</strong>
+              <span>Mejora la velocidad de renderizado web</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Resize & Crop -->
+        <div class="tool-pane" id="pane-resize">
+          <div class="control-group">
+            <label class="control-label">Dimensiones (Píxeles)</label>
+            <div class="dimension-inputs">
+              <div class="input-field">
+                <span class="input-prefix">W</span>
+                <input type="number" id="input-width" placeholder="Auto" min="1">
+              </div>
+              <button class="btn-icon-toggle active" id="btn-lock-aspect" title="Mantener relación de aspecto">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </button>
+              <div class="input-field">
+                <span class="input-prefix">H</span>
+                <input type="number" id="input-height" placeholder="Auto" min="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Ajuste de Escala (Fit Mode)</label>
+            <select id="select-fit" class="select-box">
+              <option value="inside" selected>Inside (Escalar sin recortar)</option>
+              <option value="cover">Cover (Llenar y recortar excedente)</option>
+              <option value="contain">Contain (Ajustar con marco)</option>
+              <option value="fill">Fill (Estirar dimensiones)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Orientación y Espejo</label>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm" id="btn-rotate-90">↻ 90°</button>
+              <button class="btn btn-secondary btn-sm" id="btn-rotate-180">↻ 180°</button>
+              <button class="btn btn-secondary btn-sm" id="btn-flip-v">⇅ Flip V</button>
+              <button class="btn btn-secondary btn-sm" id="btn-flop-h">⇄ Mirror H</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Color & Filters -->
+        <div class="tool-pane" id="pane-filters">
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Brillo</label>
+              <span class="control-val" id="val-brightness">1.0x</span>
+            </div>
+            <input type="range" id="slider-brightness" min="0.2" max="2.0" step="0.05" value="1.0" class="range-slider">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Saturación</label>
+              <span class="control-val" id="val-saturation">1.0x</span>
+            </div>
+            <input type="range" id="slider-saturation" min="0.0" max="3.0" step="0.05" value="1.0" class="range-slider">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Tono (Hue Rotation)</label>
+              <span class="control-val" id="val-hue">0°</span>
+            </div>
+            <input type="range" id="slider-hue" min="0" max="360" value="0" class="range-slider">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Desenfoque (Blur)</label>
+              <span class="control-val" id="val-blur">0</span>
+            </div>
+            <input type="range" id="slider-blur" min="0" max="25" step="0.5" value="0" class="range-slider">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Enfoque (Sharpen)</label>
+              <span class="control-val" id="val-sharpen">0</span>
+            </div>
+            <input type="range" id="slider-sharpen" min="0" max="10" step="0.5" value="0" class="range-slider">
+          </div>
+
+          <div class="filter-toggles-grid">
+            <label class="chip-toggle">
+              <input type="checkbox" id="toggle-grayscale">
+              <span>Blanco y Negro</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" id="toggle-negate">
+              <span>Invertir</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" id="toggle-normalize">
+              <span>Auto Contraste</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Panel 4: Watermark -->
+        <div class="tool-pane" id="pane-watermark">
+          <div class="control-group">
+            <label class="control-label">Texto de Marca de Agua</label>
+            <input type="text" id="input-watermark" placeholder="Ej: KyrnForge © 2026" class="text-input">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Tamaño de Fuente</label>
+              <span class="control-val" id="val-wm-size">32px</span>
+            </div>
+            <input type="range" id="slider-wm-size" min="14" max="96" value="32" class="range-slider">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header-row">
+              <label class="control-label">Opacidad</label>
+              <span class="control-val" id="val-wm-opacity">70%</span>
+            </div>
+            <input type="range" id="slider-wm-opacity" min="0.1" max="1.0" step="0.05" value="0.7" class="range-slider">
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Posición</label>
+            <select id="select-wm-pos" class="select-box">
+              <option value="southeast" selected>Inferior Derecha</option>
+              <option value="southwest">Inferior Izquierda</option>
+              <option value="northeast">Superior Derecha</option>
+              <option value="northwest">Superior Izquierda</option>
+              <option value="centre">Centro</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Panel 5: Metadata & Privacy -->
+        <div class="tool-pane" id="pane-metadata">
+          <div class="toggle-group">
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggle-strip-exif" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <div class="toggle-text">
+              <strong>Depurar Metadatos EXIF / GPS</strong>
+              <span>Elimina ubicación y datos de cámara para máxima privacidad</span>
+            </div>
+          </div>
+
+          <div class="meta-table-box" id="meta-table-container">
+            <div class="meta-row">
+              <span class="meta-k">Formato:</span>
+              <span class="meta-v" id="meta-format">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Dimensiones:</span>
+              <span class="meta-v" id="meta-dim">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Espacio de Color:</span>
+              <span class="meta-v" id="meta-space">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Canales:</span>
+              <span class="meta-v" id="meta-channels">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-k">Peso en Disco:</span>
+              <span class="meta-v" id="meta-size">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-block" id="btn-apply-process">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span>Optimizar & Procesar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Central Interactive Workspace -->
+    <main class="studio-canvas-area">
+      <!-- Empty Dropzone State -->
+      <div class="dropzone-empty" id="dropzone">
+        <div class="dropzone-card">
+          <div class="dropzone-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </div>
+          <h2>Arrastra o sube una imagen aquí</h2>
+          <p>Soporta PNG, JPEG, WebP, AVIF, TIFF, GIF hasta 50 MB</p>
+          <button class="btn btn-primary" id="btn-dropzone-browse">Seleccionar Archivo</button>
+        </div>
+      </div>
+
+      <!-- Active Image Preview & Split-Screen Comparator -->
+      <div class="canvas-viewport" id="canvas-viewport" style="display: none;">
+        <!-- Floating Toolbar -->
+        <div class="canvas-toolbar">
+          <div class="mode-toggle-group">
+            <button class="mode-btn active" id="btn-mode-split">Comparador Split</button>
+            <button class="mode-btn" id="btn-mode-side">Lado a Lado</button>
+            <button class="mode-btn" id="btn-mode-result">Solo Resultado</button>
+          </div>
+          <div class="zoom-tools">
+            <button class="btn-icon" id="btn-zoom-out">−</button>
+            <span class="zoom-label" id="label-zoom">100%</span>
+            <button class="btn-icon" id="btn-zoom-in">+</button>
+            <button class="btn-icon" id="btn-zoom-reset" title="Restablecer vista">⟲</button>
+          </div>
+        </div>
+
+        <!-- Split View Container -->
+        <div class="compare-container" id="compare-container">
+          <!-- Background: Processed Image -->
+          <img id="img-processed" class="preview-img" alt="Optimizado">
+
+          <!-- Foreground Overlay: Original Image -->
+          <div class="compare-overlay" id="compare-overlay">
+            <img id="img-original" class="preview-img" alt="Original">
+            <span class="compare-badge orig">Original</span>
+          </div>
+          <span class="compare-badge proc">Optimizado</span>
+
+          <!-- Slider Handle -->
+          <div class="compare-handle" id="compare-handle">
+            <div class="handle-line"></div>
+            <div class="handle-circle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Processing Indicator Overlay -->
+        <div class="processing-overlay" id="processing-overlay" style="display: none;">
+          <div class="processing-spinner"></div>
+          <span>Procesando con Sharp...</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/client.js"></script>
+</body>
+</html>

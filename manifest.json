@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "kyrn-optic",
+  "name": "KyrnOptic Studio & Image Optimizer",
+  "version": "1.0.0",
+  "description": "Suite profesional de procesamiento, compresión inteligente, conversión de formatos (WebP, AVIF, PNG, JPEG, TIFF) y filtros avanzados con motor Sharp.",
+  "author": "KyrnForge",
+  "icon": "public/icon.png",
+  "dependencies": {
+    "sharp": "^0.33.5",
+    "multer": "^1.4.5-lts.1"
+  },
+  "server": {
+    "entry": "server.mjs",
+    "port": 3500,
+    "autoPortFallback": true,
+    "watch": false,
+    "launch": false
+  },
+  "paths": {
+    "views": "views",
+    "public": "public"
+  },
+  "window": {
+    "title": "KyrnOptic Studio - Image Optimizer & Processing Suite",
+    "width": 1360,
+    "height": 880,
+    "minWidth": 1020,
+    "minHeight": 680,
+    "autoHideMenuBar": true
+  },
+  "healthCheck": {
+    "path": "/api/health",
+    "timeoutMs": 4000,
+    "maxRetries": 5
+  }
+}
